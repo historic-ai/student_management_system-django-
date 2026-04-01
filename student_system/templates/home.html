@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: aliceblue;
+        }
+       .container{
+        border: 4px solid transparent;
+        margin-top: 30px;
+        width:800px;
+        background-color: white;
+             
+       }
+       .container1{
+        margin-top: 0;
+        background-color:lightskyblue;
+       }
+       h1{
+        text-align: center;
+        margin: 0;
+       }
+       .container2
+       {
+        display: flex;
+        margin-top: 20px;
+        justify-content: space-between;
+        margin-left: 20px;
+        margin-right: 20px;
+
+       }
+       .btn1{
+        background-color: green;
+        padding: 10px 20px;
+        font-size: 15px;
+        color: white;
+        border-radius:5px;
+       
+       }
+       h3{
+        margin: 0;
+
+       }
+       .table_container{
+         overflow-y: scroll;
+          max-height: 400px;
+       }
+       table{
+        margin-top: 20px;
+        border-collapse: collapse;
+        width:90%;
+       
+        margin-bottom: 20px;
+        margin-left: auto;
+        margin-right: auto;
+       
+       }
+    thead th{
+        position: sticky;
+        top:0;
+        z-index:2;
+        background-color: lightgray
+    }
+    th,td{
+        border:1px solid black;
+        text-align: center;
+        padding: 10px;
+        
+    }
+    .btn2{
+    color: white;
+    background-color: skyblue;
+    padding:5px 10px;
+    border-radius: 3px;
+    }
+    .btn3{
+    color: white;
+    background-color:red;
+    padding: 5px 10px;
+    border-radius: 3px;
+    }
+    </style>
+</head>
+<body>
+  <div class="container">
+    <div class="container1">
+        <h1>Student Management System</h1>
+    </div>
+    <div class="container2">
+        <h3>Student list</h3>
+        <a href="{% url 'add' %}"><button class="btn1">Add new Student</button></a>
+        </div>
+    <div class="container3">
+        <div class="table_container">
+        <table> 
+           <thead>
+             <tr>
+                <th>id</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Course</th>
+                <th>Actions</th>
+
+            </tr>
+           </thead>
+            <tbody>
+              {% for i in student %}
+               <tr>
+                 <td>{{i.id}}</td>
+                <td>{{i.name}}</td>
+                <td>{{i.age}}</td>
+                <td>{{i.course}}</td>
+                <td><a href="{% url 'edit' i.id %}"><button class="btn2">Edit</button></a>
+                <a href="{% url 'delete' i.id %}"><button class="btn3">Delete</button></td></a>
+
+          
+               </tr>
+               {% endfor %}
+            </tbody>
+        </table>
+        </div> </div>
+  </div>
+</body>
+</html>
